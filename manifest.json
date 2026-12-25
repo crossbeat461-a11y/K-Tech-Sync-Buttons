@@ -1,0 +1,9 @@
+{
+  "id": "k-tech-sync-buttons",
+  "name": "K-Tech Sync Buttons",
+  "version": "1.2.0",
+  "minAppVersion": "1.5.0",
+  "description": "ボタンを押すだけで同期します。PC は Git プラグイン、iPhone は GitSync のショートカットを呼び出します。",
+  "author": "K-Tech Lab",
+  "isDesktopOnly": false
+}
