@@ -1,0 +1,63 @@
+name: Release plugin
+
+on:
+  push:
+    tags:
+      - '[0-9]*'
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate version and description
+        run: |
+          VERSION=$(jq -r .version manifest.json)
+          test "$VERSION" = "$GITHUB_REF_NAME" || { echo "manifest.json ($VERSION) must match the tag ($GITHUB_REF_NAME)"; exit 1; }
+          test "$(jq -r .version package.json)" = "$VERSION" || { echo "package.json version does not match"; exit 1; }
+          jq -e --arg v "$VERSION" 'has($v)' versions.json > /dev/null || { echo "versions.json has no entry for $VERSION"; exit 1; }
+          head -n 1 styles.css | grep -qF "$VERSION" || { echo "styles.css version does not match"; exit 1; }
+          if jq -r .description manifest.json | grep -iq obsidian; then echo "The description must not include the word Obsidian"; exit 1; fi
+
+      - name: Build
+        run: |
+          npm ci
+          npm run lint
+          npm run build
+
+      - name: Attest main.js
+        uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: main.js
+
+      - name: Attest manifest.json
+        uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: manifest.json
+
+      - name: Attest styles.css
+        uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: styles.css
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: K-Tech Sync Buttons ${{ github.ref_name }}
+          body_path: CHANGELOG.md
+          files: |
+            main.js
+            manifest.json
+            styles.css

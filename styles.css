@@ -1,0 +1,34 @@
+/* K-Tech Sync Buttons 1.0.0 */
+
+.ktech-sync-ok .setting-item-description {
+  color: var(--text-success);
+}
+
+.ktech-sync-help {
+  --dialog-width: 720px;
+}
+
+.ktech-sync-support-logo {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-inline-end: var(--size-4-3);
+  border-radius: 50%;
+  /* The logo has dark outlines, so it needs a light background in every theme. */
+  background-color: #fff;
+}
+
+.ktech-sync-support-logo img {
+  height: 28px;
+}
+
+.ktech-sync-support-button {
+  display: flex;
+}
+
+.ktech-sync-support-button img {
+  height: 40px;
+}

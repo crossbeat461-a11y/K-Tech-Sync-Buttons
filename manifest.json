@@ -1,9 +1,11 @@
 {
   "id": "k-tech-sync-buttons",
   "name": "K-Tech Sync Buttons",
-  "version": "1.2.0",
-  "minAppVersion": "1.5.0",
-  "description": "ボタンを押すだけで同期します。PC は Git プラグイン、iPhone は GitSync のショートカットを呼び出します。",
+  "version": "1.0.0",
+  "minAppVersion": "1.13.0",
+  "description": "Sync your vault with GitHub from one button. Enter the repository URL, your name and email once. Uses the Git community plugin, or a GitSync shortcut on iPhone and iPad.",
   "author": "K-Tech Lab",
+  "authorUrl": "https://github.com/crossbeat461-a11y",
+  "fundingUrl": "https://buymeacoffee.com/k_tech_lab",
   "isDesktopOnly": false
 }
